@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Una web sencilla para organizar el estudio de 2.º de Bachillerato: tareas, Pomodoro, tarjetas y exámenes.">
+  <title>Estudia conmigo · 2.º de Bachillerato</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav" aria-label="Principal">
+      <a class="brand" href="#inicio">📚 Estudia conmigo</a>
+      <div class="nav-links">
+        <a href="#apuntes">Apuntes</a>
+        <a href="#plan">Plan</a>
+        <a href="#pomodoro">Pomodoro</a>
+        <a href="#tarjetas">Tarjetas</a>
+        <a href="#examenes">Exámenes</a>
+      </div>
+    </nav>
+    <div class="hero-content" id="inicio">
+      <p class="eyebrow">2.º de Bachillerato · Modalidad General</p>
+      <h1>Un paso cada día.<br>Sin agobios.</h1>
+      <p class="lead">Sube tus apuntes en PDF o Word, organiza todas tus asignaturas y estudia en sesiones cortas. Todo se guarda en este navegador, sin cuentas ni coste.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#apuntes">Subir mis apuntes</a>
+        <a class="button ghost" href="#pomodoro">Empezar 25 minutos</a>
+      </div>
+      <div class="stats" aria-label="Resumen de progreso">
+        <div><strong id="stat-tasks">0/0</strong><span>tareas hechas</span></div>
+        <div><strong id="stat-sessions">0</strong><span>sesiones Pomodoro</span></div>
+        <div><strong id="stat-next-exam">—</strong><span>para el próximo examen</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="apuntes">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Mis apuntes</p>
+          <h2>Sube tus archivos</h2>
+        </div>
+        <p>PDF, Word, presentaciones, hojas de cálculo, textos e imágenes. Se guardan en este dispositivo para que puedas abrirlos cuando estudies.</p>
+      </div>
+
+      <form id="file-form" class="card upload-card">
+        <label>Asignatura
+          <input id="file-subject" maxlength="50" list="subjects" placeholder="Ej.: Historia de España">
+        </label>
+        <label id="dropzone" class="dropzone" for="file-input">
+          <span class="dropzone-icon">⬆️</span>
+          <strong>Elige archivos o arrástralos aquí</strong>
+          <span>PDF, DOC, DOCX, ODT, PPT, PPTX, XLS, XLSX, TXT e imágenes</span>
+        </label>
+        <input id="file-input" class="visually-hidden" type="file" multiple
+          accept=".pdf,.doc,.docx,.odt,.rtf,.txt,.md,.ppt,.pptx,.xls,.xlsx,.csv,.png,.jpg,.jpeg,.webp,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*">
+        <p id="upload-status" class="muted" aria-live="polite"></p>
+      </form>
+
+      <div class="file-tools">
+        <label>Buscar en mis apuntes
+          <input id="file-search" type="search" placeholder="Nombre del archivo o asignatura">
+        </label>
+        <strong id="file-count">0 archivos</strong>
+      </div>
+
+      <div id="file-preview" class="card file-preview hidden">
+        <div class="file-preview-heading">
+          <h3 id="file-preview-title">Vista previa</h3>
+          <button id="file-preview-close" class="button ghost dark" type="button">Cerrar</button>
+        </div>
+        <div id="file-preview-body"></div>
+      </div>
+
+      <div id="file-list" class="file-grid"></div>
+      <p id="file-empty" class="empty">Todavía no has subido apuntes. Empieza por el tema que tengas que estudiar hoy.</p>
+      <p class="privacy-note">🔒 Tus archivos no se suben a GitHub ni a ningún servidor: quedan guardados en el navegador de este dispositivo. Si cambias de móvil u ordenador, tendrás que volver a subirlos allí.</p>
+    </section>
+
+    <section class="section" id="plan">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Plan de estudio</p>
+          <h2>Qué toca hoy</h2>
+        </div>
+        <p>Divide cada tema en tareas pequeñas: leer, resumir, hacer ejercicios y repasar.</p>
+      </div>
+
+      <div class="week-plan" aria-label="Ejemplo de semana equilibrada para Bachillerato General">
+        <article><strong>Lunes</strong><span>Lengua + Matemáticas</span></article>
+        <article><strong>Martes</strong><span>Inglés + Historia</span></article>
+        <article><strong>Miércoles</strong><span>Filosofía + optativa</span></article>
+        <article><strong>Jueves</strong><span>Matemáticas + Lengua</span></article>
+        <article><strong>Viernes</strong><span>Historia + Inglés</span></article>
+        <article><strong>Fin de semana</strong><span>Repaso ligero y tarjetas</span></article>
+      </div>
+      <p class="muted">Si te cuestan todas, no intentes abarcarlas cada día: rota dos asignaturas por sesión y repite las que peor lleves.</p>
+
+      <form id="task-form" class="card form-grid">
+        <label>Tarea
+          <input id="task-title" required maxlength="90" placeholder="Ej.: ejercicios de derivadas">
+        </label>
+        <label>Asignatura
+          <input id="task-subject" required maxlength="40" list="subjects" placeholder="Ej.: Matemáticas">
+          <datalist id="subjects">
+            <option value="Lengua Castellana y Literatura"></option>
+            <option value="Inglés"></option>
+            <option value="Historia de España"></option>
+            <option value="Filosofía"></option>
+            <option value="Matemáticas"></option>
+            <option value="Ciencias Generales"></option>
+            <option value="Economía y Diseño de Modelos de Negocio"></option>
+            <option value="Geografía"></option>
+            <option value="Historia del Arte"></option>
+            <option value="Movimientos Culturales y Artísticos"></option>
+            <option value="Biología"></option>
+            <option value="Química"></option>
+            <option value="Física"></option>
+            <option value="Otra asignatura"></option>
+          </datalist>
+        </label>
+        <label>Fecha
+          <input id="task-date" type="date">
+        </label>
+        <label>Prioridad
+          <select id="task-priority">
+            <option value="normal">Normal</option>
+            <option value="alta">Alta</option>
+            <option value="baja">Baja</option>
+          </select>
+        </label>
+        <button class="button primary" type="submit">Añadir tarea</button>
+      </form>
+
+      <div class="progress-wrap" aria-label="Progreso de tareas">
+        <div class="progress"><span id="task-progress"></span></div>
+        <span id="task-progress-text">0 % completado</span>
+      </div>
+      <ul id="task-list" class="task-list"></ul>
+      <p id="task-empty" class="empty">Todavía no hay tareas. Añade la primera y empieza por la más pequeña.</p>
+    </section>
+
+    <section class="section split" id="pomodoro">
+      <div>
+        <p class="eyebrow">Concentración</p>
+        <h2>Pomodoro</h2>
+        <p>25 minutos de estudio y 5 de descanso. Durante la sesión, deja el móvil lejos y trabaja solo en una tarea.</p>
+        <ul class="tips">
+          <li>Elige una tarea concreta antes de empezar.</li>
+          <li>Si te distraes, anota la idea y vuelve.</li>
+          <li>En el descanso, levántate y bebe agua.</li>
+        </ul>
+      </div>
+      <div class="card timer-card">
+        <p id="timer-mode" class="timer-mode">A estudiar</p>
+        <p id="timer" class="timer" aria-live="polite">25:00</p>
+        <div class="timer-actions">
+          <button id="timer-start" class="button primary" type="button">Empezar</button>
+          <button id="timer-reset" class="button ghost dark" type="button">Reiniciar</button>
+        </div>
+        <p class="muted">Sesiones completadas: <strong id="session-count">0</strong></p>
+      </div>
+    </section>
+
+    <section class="section" id="tarjetas">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Repaso activo</p>
+          <h2>Tarjetas</h2>
+        </div>
+        <p>Intenta responder antes de girar la tarjeta. Recordar sin mirar es lo que más ayuda a fijar lo aprendido.</p>
+      </div>
+
+      <div class="flashcard-wrap">
+        <button id="flashcard" class="flashcard" type="button" aria-live="polite">
+          <span id="flashcard-label">Pregunta</span>
+          <strong id="flashcard-text"></strong>
+          <small>Toca para girar</small>
+        </button>
+        <div class="flashcard-actions">
+          <button id="card-prev" class="button ghost dark" type="button">Anterior</button>
+          <span id="card-counter"></span>
+          <button id="card-next" class="button ghost dark" type="button">Siguiente</button>
+        </div>
+      </div>
+
+      <form id="card-form" class="card form-grid two">
+        <label>Pregunta
+          <input id="card-question" required maxlength="140" placeholder="Ej.: ¿Qué es una derivada?">
+        </label>
+        <label>Respuesta
+          <input id="card-answer" required maxlength="220" placeholder="Escríbela con tus palabras">
+        </label>
+        <button class="button primary" type="submit">Añadir tarjeta</button>
+      </form>
+    </section>
+
+    <section class="section" id="examenes">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Fechas importantes</p>
+          <h2>Exámenes</h2>
+        </div>
+        <p>Ver la fecha ayuda a repartir el repaso y evitar estudiarlo todo la noche anterior.</p>
+      </div>
+
+      <form id="exam-form" class="card form-grid three">
+        <label>Asignatura
+          <input id="exam-subject" required maxlength="50" placeholder="Ej.: Historia">
+        </label>
+        <label>Fecha
+          <input id="exam-date" required type="date">
+        </label>
+        <label>Temas
+          <input id="exam-topics" maxlength="90" placeholder="Ej.: temas 4 y 5">
+        </label>
+        <button class="button primary" type="submit">Añadir examen</button>
+      </form>
+      <div id="exam-list" class="exam-grid"></div>
+      <p id="exam-empty" class="empty">Añade tu próximo examen para ver cuántos días quedan.</p>
+    </section>
+
+    <section class="section method">
+      <p class="eyebrow">Método sencillo</p>
+      <h2>Estudiar mejor, no solo más</h2>
+      <div class="method-grid">
+        <article><span>1</span><h3>Entiende</h3><p>Lee el tema y explícalo en voz alta como si se lo contaras a alguien.</p></article>
+        <article><span>2</span><h3>Practica</h3><p>Haz ejercicios o preguntas sin mirar los apuntes.</p></article>
+        <article><span>3</span><h3>Corrige</h3><p>Anota los errores y por qué ocurrieron. Ahí está el aprendizaje.</p></article>
+        <article><span>4</span><h3>Repasa</h3><p>Vuelve al tema al día siguiente y otra vez a la semana.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Hecha con cariño para estudiar con calma. 💛</p>
+    <p class="muted">Los datos se guardan solo en el navegador de este dispositivo.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
