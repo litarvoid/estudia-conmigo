@@ -5,6 +5,8 @@ Web gratuita y sin dependencias para ayudar a estudiar en 2.º de Bachillerato, 
 Incluye:
 
 - Subida de apuntes en PDF, DOC, DOCX y otros formatos, guardados localmente en el navegador mediante IndexedDB.
+- Al subir un archivo, selector para crear resumen, test, tarjetas, conceptos clave o preguntas de repaso desde su contenido.
+- Extracción local de texto de PDF, DOCX, PPTX, XLSX, ODT, TXT y formatos similares. Los PDF escaneados sin texto necesitarían OCR.
 - Vista previa de PDF, imágenes y archivos de texto; descarga para formatos como Word o PowerPoint.
 - Planificador de tareas por asignatura, fecha y prioridad, con una rotación semanal equilibrada.
 - Temporizador Pomodoro de 25 minutos de estudio y 5 de descanso.

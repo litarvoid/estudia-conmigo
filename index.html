@@ -77,6 +77,26 @@
       <div id="file-list" class="file-grid"></div>
       <p id="file-empty" class="empty">Todavía no has subido apuntes. Empieza por el tema que tengas que estudiar hoy.</p>
       <p class="privacy-note">🔒 Tus archivos no se suben a GitHub ni a ningún servidor: quedan guardados en el navegador de este dispositivo. Si cambias de móvil u ordenador, tendrás que volver a subirlos allí.</p>
+
+      <div id="study-studio" class="card study-studio hidden" aria-live="polite">
+        <div class="study-studio-heading">
+          <div>
+            <p class="eyebrow">✨ Crea material de estudio</p>
+            <h3>¿Qué quieres hacer con este archivo?</h3>
+            <p id="study-file-name" class="muted"></p>
+          </div>
+          <button id="study-close" class="button ghost dark" type="button">Cerrar</button>
+        </div>
+        <div class="study-options">
+          <button type="button" data-study-action="summary"><span>📝</span><strong>Resumen</strong><small>Ideas principales</small></button>
+          <button type="button" data-study-action="test"><span>✅</span><strong>Test</strong><small>Preguntas con opciones</small></button>
+          <button type="button" data-study-action="cards"><span>🃏</span><strong>Tarjetas</strong><small>Para repasar memoria</small></button>
+          <button type="button" data-study-action="concepts"><span>🔑</span><strong>Conceptos clave</strong><small>Definiciones importantes</small></button>
+          <button type="button" data-study-action="questions"><span>❓</span><strong>Preguntas</strong><small>Para practicar por escrito</small></button>
+        </div>
+        <p id="study-status" class="muted"></p>
+        <div id="study-output" class="study-output"></div>
+      </div>
     </section>
 
     <section class="section" id="plan">
@@ -239,6 +259,9 @@
     <p class="muted">Los datos se guardan solo en el navegador de este dispositivo.</p>
   </footer>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
